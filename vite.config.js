@@ -4,4 +4,8 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react()],
   base: '/design-to-code/',
+  server: {
+    open: '/design-to-code/',
+    port: 5173,
+  },
 })
