@@ -22,11 +22,10 @@ import {
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { mockBookings } from '../data/mockBookings';
 
-// Different status color mapping than BookingListPage - inconsistency!
 const statusColors = {
   Confirmed: 'success',
-  Pending: '#ffc107', // Hardcoded hex instead of theme color
-  Cancelled: '#f44336', // Hardcoded hex instead of theme color
+  Pending: 'warning',
+  Cancelled: 'error',
 };
 
 function BookingDetailsPage() {
@@ -117,133 +116,142 @@ function BookingDetailsPage() {
             </Typography>
             <Chip
               label={booking.status}
+              color={booking.status === 'Confirmed' ? undefined : statusColors[booking.status]}
               sx={{
-                backgroundColor: statusColors[booking.status] === 'success' ? undefined : statusColors[booking.status],
-                color: statusColors[booking.status] === 'success' ? undefined : '#fff',
                 fontSize: '14px',
                 fontWeight: 400,
                 height: '32px',
+                ...(booking.status === 'Confirmed' && {
+                  backgroundColor: '#2e7d32 !important',
+                  color: '#fff !important',
+                }),
               }}
               size="medium"
             />
           </Box>
 
-          <Card elevation={1} sx={{ borderRadius: '8px' }}>
-            <CardContent sx={{ padding: '16px 24px' }}>
-              <Typography variant="h6" gutterBottom sx={{ fontSize: '20px', fontWeight: 600, marginBottom: '16px' }}>
-                Booking Summary
-              </Typography>
-              <Divider sx={{ my: 2, borderColor: '#e0e0e0' }} />
-              <Grid container spacing={2}>
-                <Grid item xs={12} sm={6} md={3}>
-                  <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400, marginBottom: '8px' }}>
-                    Booking Date
+          <Grid container spacing={2} sx={{ marginBottom: 2 }}>
+            <Grid item xs={12} md={4}>
+              <Card elevation={1} sx={{ borderRadius: '8px', height: '100%' }}>
+                <CardContent sx={{ padding: '16px 24px' }}>
+                  <Typography variant="h6" gutterBottom sx={{ fontSize: '20px', fontWeight: 600, marginBottom: '16px' }}>
+                    Booking Summary
                   </Typography>
-                  <Typography variant="body1" sx={{ fontSize: '14px', fontWeight: 400 }}>
-                    {new Date(booking.bookingDate).toLocaleDateString()}
+                  <Divider sx={{ my: 2, borderColor: '#e0e0e0' }} />
+                  <Grid container spacing={2}>
+                    <Grid item xs={12}>
+                      <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400, marginBottom: '8px' }}>
+                        Booking Date
+                      </Typography>
+                      <Typography variant="body1" sx={{ fontSize: '14px', fontWeight: 400 }}>
+                        {new Date(booking.bookingDate).toLocaleDateString()}
+                      </Typography>
+                    </Grid>
+                    <Grid item xs={12}>
+                      <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400, marginBottom: '8px' }}>
+                        Total Amount
+                      </Typography>
+                      <Typography variant="body1" sx={{ fontSize: '14px', fontWeight: 600, color: '#1976d2' }}>
+                        {booking.currency} {booking.totalAmount.toFixed(2)}
+                      </Typography>
+                    </Grid>
+                    <Grid item xs={12}>
+                      <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400, marginBottom: '8px' }}>
+                        Nights
+                      </Typography>
+                      <Typography variant="body1" sx={{ fontSize: '14px', fontWeight: 400 }}>{booking.nights}</Typography>
+                    </Grid>
+                    <Grid item xs={12}>
+                      <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400, marginBottom: '8px' }}>
+                        Guests
+                      </Typography>
+                      <Typography variant="body1" sx={{ fontSize: '14px', fontWeight: 400 }}>{booking.guests}</Typography>
+                    </Grid>
+                  </Grid>
+                </CardContent>
+              </Card>
+            </Grid>
+            <Grid item xs={12} md={4}>
+              <Card elevation={1} sx={{ borderRadius: '8px', height: '100%' }}>
+                <CardContent sx={{ padding: '16px 24px' }}>
+                  <Typography variant="h6" gutterBottom sx={{ fontSize: '20px', fontWeight: 600, marginBottom: '16px' }}>
+                    Guest Information
                   </Typography>
-                </Grid>
-                <Grid item xs={12} sm={6} md={3}>
-                  <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400, marginBottom: '8px' }}>
-                    Total Amount
+                  <Divider sx={{ my: 2, borderColor: '#e0e0e0' }} />
+                  <Grid container spacing={2}>
+                    <Grid item xs={12}>
+                      <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400, marginBottom: '8px' }}>
+                        Name
+                      </Typography>
+                      <Typography variant="body1" sx={{ fontSize: '14px', fontWeight: 400 }}>{booking.guestName}</Typography>
+                    </Grid>
+                    <Grid item xs={12}>
+                      <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400, marginBottom: '8px' }}>
+                        Email
+                      </Typography>
+                      <Typography variant="body1" sx={{ fontSize: '14px', fontWeight: 400 }}>{booking.guestEmail}</Typography>
+                    </Grid>
+                    <Grid item xs={12}>
+                      <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400, marginBottom: '8px' }}>
+                        Phone
+                      </Typography>
+                      <Typography variant="body1" sx={{ fontSize: '14px', fontWeight: 400 }}>{booking.guestPhone}</Typography>
+                    </Grid>
+                  </Grid>
+                </CardContent>
+              </Card>
+            </Grid>
+            <Grid item xs={12} md={4}>
+              <Card elevation={1} sx={{ borderRadius: '8px', height: '100%' }}>
+                <CardContent sx={{ padding: '16px 24px' }}>
+                  <Typography variant="h6" gutterBottom sx={{ fontSize: '20px', fontWeight: 600, marginBottom: '16px' }}>
+                    Stay Details
                   </Typography>
-                  <Typography variant="body1" sx={{ fontSize: '14px', fontWeight: 600, color: '#1976d2' }}>
-                    {booking.currency} {booking.totalAmount.toFixed(2)}
-                  </Typography>
-                </Grid>
-                <Grid item xs={12} sm={6} md={3}>
-                  <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400, marginBottom: '8px' }}>
-                    Nights
-                  </Typography>
-                  <Typography variant="body1" sx={{ fontSize: '14px', fontWeight: 400 }}>{booking.nights}</Typography>
-                </Grid>
-                <Grid item xs={12} sm={6} md={3}>
-                  <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400, marginBottom: '8px' }}>
-                    Guests
-                  </Typography>
-                  <Typography variant="body1" sx={{ fontSize: '14px', fontWeight: 400 }}>{booking.guests}</Typography>
-                </Grid>
-              </Grid>
-            </CardContent>
-          </Card>
-
-          <Card elevation={1} sx={{ borderRadius: '8px' }}>
-            <CardContent sx={{ padding: '16px 24px' }}>
-              <Typography variant="h6" gutterBottom sx={{ fontSize: '20px', fontWeight: 600, marginBottom: '16px' }}>
-                Guest Information
-              </Typography>
-              <Divider sx={{ my: 2, borderColor: '#e0e0e0' }} />
-              <Grid container spacing={2}>
-                <Grid item xs={12} sm={6} md={4}>
-                  <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400, marginBottom: '8px' }}>
-                    Name
-                  </Typography>
-                  <Typography variant="body1" sx={{ fontSize: '14px', fontWeight: 400 }}>{booking.guestName}</Typography>
-                </Grid>
-                <Grid item xs={12} sm={6} md={4}>
-                  <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400, marginBottom: '8px' }}>
-                    Email
-                  </Typography>
-                  <Typography variant="body1" sx={{ fontSize: '14px', fontWeight: 400 }}>{booking.guestEmail}</Typography>
-                </Grid>
-                <Grid item xs={12} sm={6} md={4}>
-                  <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400, marginBottom: '8px' }}>
-                    Phone
-                  </Typography>
-                  <Typography variant="body1" sx={{ fontSize: '14px', fontWeight: 400 }}>{booking.guestPhone}</Typography>
-                </Grid>
-              </Grid>
-            </CardContent>
-          </Card>
-
-          <Card elevation={1} sx={{ borderRadius: '8px' }}>
-            <CardContent sx={{ padding: '16px 24px' }}>
-              <Typography variant="h6" gutterBottom sx={{ fontSize: '20px', fontWeight: 600, marginBottom: '16px' }}>
-                Stay Details
-              </Typography>
-              <Divider sx={{ my: 2, borderColor: '#e0e0e0' }} />
-              <Grid container spacing={2}>
-                <Grid item xs={12} sm={6} md={4}>
-                  <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400, marginBottom: '8px' }}>
-                    Property Name
-                  </Typography>
-                  <Typography variant="body1" sx={{ fontSize: '14px', fontWeight: 400 }}>{booking.propertyName}</Typography>
-                </Grid>
-                <Grid item xs={12} sm={6} md={4}>
-                  <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400, marginBottom: '8px' }}>
-                    Address
-                  </Typography>
-                  <Typography variant="body1" sx={{ fontSize: '14px', fontWeight: 400 }}>{booking.propertyAddress}</Typography>
-                </Grid>
-                <Grid item xs={12} sm={6} md={2}>
-                  <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400, marginBottom: '8px' }}>
-                    Check-in
-                  </Typography>
-                  <Typography variant="body1" sx={{ fontSize: '14px', fontWeight: 400 }}>
-                    {new Date(booking.checkIn).toLocaleDateString()}
-                  </Typography>
-                </Grid>
-                <Grid item xs={12} sm={6} md={2}>
-                  <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400, marginBottom: '8px' }}>
-                    Check-out
-                  </Typography>
-                  <Typography variant="body1" sx={{ fontSize: '14px', fontWeight: 400 }}>
-                    {new Date(booking.checkOut).toLocaleDateString()}
-                  </Typography>
-                </Grid>
-              </Grid>
-              {booking.specialRequests && (
-                <Box sx={{ mt: 2, padding: '16px', backgroundColor: '#f5f5f5', borderRadius: '8px' }}>
-                  <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400, marginBottom: '8px' }}>
-                    Special Requests
-                  </Typography>
-                  <Typography variant="body1" sx={{ fontSize: '14px', fontWeight: 400, lineHeight: 1.5 }}>
-                    {booking.specialRequests}
-                  </Typography>
-                </Box>
-              )}
-            </CardContent>
-          </Card>
+                  <Divider sx={{ my: 2, borderColor: '#e0e0e0' }} />
+                  <Grid container spacing={2}>
+                    <Grid item xs={12}>
+                      <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400, marginBottom: '8px' }}>
+                        Property Name
+                      </Typography>
+                      <Typography variant="body1" sx={{ fontSize: '14px', fontWeight: 400 }}>{booking.propertyName}</Typography>
+                    </Grid>
+                    <Grid item xs={12}>
+                      <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400, marginBottom: '8px' }}>
+                        Address
+                      </Typography>
+                      <Typography variant="body1" sx={{ fontSize: '14px', fontWeight: 400 }}>{booking.propertyAddress}</Typography>
+                    </Grid>
+                    <Grid item xs={12}>
+                      <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400, marginBottom: '8px' }}>
+                        Check-in
+                      </Typography>
+                      <Typography variant="body1" sx={{ fontSize: '14px', fontWeight: 400 }}>
+                        {new Date(booking.checkIn).toLocaleDateString()}
+                      </Typography>
+                    </Grid>
+                    <Grid item xs={12}>
+                      <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400, marginBottom: '8px' }}>
+                        Check-out
+                      </Typography>
+                      <Typography variant="body1" sx={{ fontSize: '14px', fontWeight: 400 }}>
+                        {new Date(booking.checkOut).toLocaleDateString()}
+                      </Typography>
+                    </Grid>
+                  </Grid>
+                  {booking.specialRequests && (
+                    <Box sx={{ mt: 2, padding: '16px', backgroundColor: '#f5f5f5', borderRadius: '8px' }}>
+                      <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400, marginBottom: '8px' }}>
+                        Special Requests
+                      </Typography>
+                      <Typography variant="body1" sx={{ fontSize: '14px', fontWeight: 400, lineHeight: 1.5 }}>
+                        {booking.specialRequests}
+                      </Typography>
+                    </Box>
+                  )}
+                </CardContent>
+              </Card>
+            </Grid>
+          </Grid>
 
           <Stack direction="row" spacing={2} sx={{ marginTop: '16px' }}>
             <Button

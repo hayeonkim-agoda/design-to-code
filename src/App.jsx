@@ -13,6 +13,15 @@ const theme = createTheme({
     secondary: {
       main: '#dc004e',
     },
+    success: {
+      main: '#2e7d32',
+    },
+    warning: {
+      main: '#ed6c02',
+    },
+    error: {
+      main: '#d32f2f',
+    },
   },
   typography: {
     h4: { fontSize: '20px', fontWeight: 600 },
