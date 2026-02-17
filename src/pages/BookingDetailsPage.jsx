@@ -111,7 +111,7 @@ function BookingDetailsPage() {
 
       <Container maxWidth="lg" sx={{ mt: 5, mb: 5, paddingLeft: '24px', paddingRight: '24px' }}>
         <Stack spacing={4}>
-          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
+          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
             <Typography variant="h4" component="h1" sx={{ fontSize: '20px', fontWeight: 600 }}>
               Booking {booking.id}
             </Typography>
@@ -128,15 +128,15 @@ function BookingDetailsPage() {
             />
           </Box>
 
-          <Card elevation={2} sx={{ borderRadius: '8px' }}>
-            <CardContent sx={{ padding: '20px 24px' }}>
+          <Card elevation={1} sx={{ borderRadius: '8px' }}>
+            <CardContent sx={{ padding: '16px 24px' }}>
               <Typography variant="h6" gutterBottom sx={{ fontSize: '20px', fontWeight: 600, marginBottom: '16px' }}>
                 Booking Summary
               </Typography>
               <Divider sx={{ my: 2, borderColor: '#e0e0e0' }} />
-              <Grid container spacing={3}>
+              <Grid container spacing={2}>
                 <Grid item xs={12} sm={6} md={3}>
-                  <Typography variant="subtitle2" sx={{ fontSize: '14px', fontWeight: 400, marginBottom: '6px' }}>
+                  <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400, marginBottom: '8px' }}>
                     Booking Date
                   </Typography>
                   <Typography variant="body1" sx={{ fontSize: '14px', fontWeight: 400 }}>
@@ -144,7 +144,7 @@ function BookingDetailsPage() {
                   </Typography>
                 </Grid>
                 <Grid item xs={12} sm={6} md={3}>
-                  <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400 }}>
+                  <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400, marginBottom: '8px' }}>
                     Total Amount
                   </Typography>
                   <Typography variant="body1" sx={{ fontSize: '14px', fontWeight: 600, color: '#1976d2' }}>
@@ -152,13 +152,13 @@ function BookingDetailsPage() {
                   </Typography>
                 </Grid>
                 <Grid item xs={12} sm={6} md={3}>
-                  <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400 }}>
+                  <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400, marginBottom: '8px' }}>
                     Nights
                   </Typography>
                   <Typography variant="body1" sx={{ fontSize: '14px', fontWeight: 400 }}>{booking.nights}</Typography>
                 </Grid>
                 <Grid item xs={12} sm={6} md={3}>
-                  <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400 }}>
+                  <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400, marginBottom: '8px' }}>
                     Guests
                   </Typography>
                   <Typography variant="body1" sx={{ fontSize: '14px', fontWeight: 400 }}>{booking.guests}</Typography>
@@ -167,27 +167,27 @@ function BookingDetailsPage() {
             </CardContent>
           </Card>
 
-          <Card elevation={0} sx={{ border: '1px solid #ddd', borderRadius: '4px' }}>
-            <CardContent sx={{ padding: '18px' }}>
-              <Typography variant="h6" gutterBottom sx={{ fontSize: '20px', fontWeight: 600 }}>
+          <Card elevation={1} sx={{ borderRadius: '8px' }}>
+            <CardContent sx={{ padding: '16px 24px' }}>
+              <Typography variant="h6" gutterBottom sx={{ fontSize: '20px', fontWeight: 600, marginBottom: '16px' }}>
                 Guest Information
               </Typography>
-              <Divider sx={{ my: 1.5 }} />
-              <Grid container spacing={2.5}>
+              <Divider sx={{ my: 2, borderColor: '#e0e0e0' }} />
+              <Grid container spacing={2}>
                 <Grid item xs={12} sm={6} md={4}>
-                  <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400 }}>
+                  <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400, marginBottom: '8px' }}>
                     Name
                   </Typography>
                   <Typography variant="body1" sx={{ fontSize: '14px', fontWeight: 400 }}>{booking.guestName}</Typography>
                 </Grid>
                 <Grid item xs={12} sm={6} md={4}>
-                  <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400 }}>
+                  <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400, marginBottom: '8px' }}>
                     Email
                   </Typography>
                   <Typography variant="body1" sx={{ fontSize: '14px', fontWeight: 400 }}>{booking.guestEmail}</Typography>
                 </Grid>
                 <Grid item xs={12} sm={6} md={4}>
-                  <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400 }}>
+                  <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400, marginBottom: '8px' }}>
                     Phone
                   </Typography>
                   <Typography variant="body1" sx={{ fontSize: '14px', fontWeight: 400 }}>{booking.guestPhone}</Typography>
@@ -196,27 +196,27 @@ function BookingDetailsPage() {
             </CardContent>
           </Card>
 
-          <Card elevation={1} sx={{ borderRadius: '12px', backgroundColor: '#fafafa' }}>
-            <CardContent sx={{ padding: '24px 20px' }}>
-              <Typography variant="h6" gutterBottom sx={{ fontSize: '20px', fontWeight: 600 }}>
+          <Card elevation={1} sx={{ borderRadius: '8px' }}>
+            <CardContent sx={{ padding: '16px 24px' }}>
+              <Typography variant="h6" gutterBottom sx={{ fontSize: '20px', fontWeight: 600, marginBottom: '16px' }}>
                 Stay Details
               </Typography>
-              <Divider sx={{ my: 2, borderWidth: '1px' }} />
+              <Divider sx={{ my: 2, borderColor: '#e0e0e0' }} />
               <Grid container spacing={2}>
                 <Grid item xs={12} sm={6} md={4}>
-                  <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400 }}>
+                  <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400, marginBottom: '8px' }}>
                     Property Name
                   </Typography>
                   <Typography variant="body1" sx={{ fontSize: '14px', fontWeight: 400 }}>{booking.propertyName}</Typography>
                 </Grid>
                 <Grid item xs={12} sm={6} md={4}>
-                  <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400 }}>
+                  <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400, marginBottom: '8px' }}>
                     Address
                   </Typography>
                   <Typography variant="body1" sx={{ fontSize: '14px', fontWeight: 400 }}>{booking.propertyAddress}</Typography>
                 </Grid>
                 <Grid item xs={12} sm={6} md={2}>
-                  <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400 }}>
+                  <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400, marginBottom: '8px' }}>
                     Check-in
                   </Typography>
                   <Typography variant="body1" sx={{ fontSize: '14px', fontWeight: 400 }}>
@@ -224,7 +224,7 @@ function BookingDetailsPage() {
                   </Typography>
                 </Grid>
                 <Grid item xs={12} sm={6} md={2}>
-                  <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400 }}>
+                  <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400, marginBottom: '8px' }}>
                     Check-out
                   </Typography>
                   <Typography variant="body1" sx={{ fontSize: '14px', fontWeight: 400 }}>
@@ -233,8 +233,8 @@ function BookingDetailsPage() {
                 </Grid>
               </Grid>
               {booking.specialRequests && (
-                <Box sx={{ mt: 2, padding: '12px', backgroundColor: '#f5f5f5', borderRadius: '4px' }}>
-                  <Typography variant="subtitle2" sx={{ fontSize: '14px', fontWeight: 400, marginBottom: '6px' }}>
+                <Box sx={{ mt: 2, padding: '16px', backgroundColor: '#f5f5f5', borderRadius: '8px' }}>
+                  <Typography variant="subtitle2" color="text.secondary" sx={{ fontSize: '14px', fontWeight: 400, marginBottom: '8px' }}>
                     Special Requests
                   </Typography>
                   <Typography variant="body1" sx={{ fontSize: '14px', fontWeight: 400, lineHeight: 1.5 }}>
@@ -245,7 +245,7 @@ function BookingDetailsPage() {
             </CardContent>
           </Card>
 
-          <Stack direction="row" spacing={2} sx={{ marginTop: '8px' }}>
+          <Stack direction="row" spacing={2} sx={{ marginTop: '16px' }}>
             <Button
               variant="contained"
               color="success"
@@ -349,17 +349,17 @@ function BookingDetailsPage() {
         maxWidth="md"
         PaperProps={{
           sx: {
-            borderRadius: '4px',
+            borderRadius: '8px',
           }
         }}
       >
-        <DialogTitle sx={{ fontSize: '20px', fontWeight: 600, padding: '20px 24px 12px' }}>Cancel Booking</DialogTitle>
+        <DialogTitle sx={{ fontSize: '20px', fontWeight: 600, padding: '16px 24px 8px' }}>Cancel Booking</DialogTitle>
         <DialogContent sx={{ padding: '0 24px' }}>
           <DialogContentText sx={{ color: '#333', fontSize: '14px', fontWeight: 400 }}>
             Are you sure you want to cancel booking {booking.id}? This action cannot be undone.
           </DialogContentText>
         </DialogContent>
-        <DialogActions sx={{ padding: '20px 24px', justifyContent: 'flex-end' }}>
+        <DialogActions sx={{ padding: '16px 24px', justifyContent: 'flex-end' }}>
           <Button 
             onClick={handleCancelAction}
             variant="outlined"
