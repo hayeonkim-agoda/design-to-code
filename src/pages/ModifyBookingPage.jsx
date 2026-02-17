@@ -46,16 +46,17 @@ function ModifyBookingPage() {
               color="inherit"
               startIcon={<ArrowBackIcon />}
               onClick={() => navigate('/')}
+              sx={{ fontSize: '14px', fontWeight: 400 }}
             >
               Back
             </Button>
-            <Typography variant="h6" component="div" sx={{ flexGrow: 1, ml: 2 }}>
+            <Typography variant="h6" component="div" sx={{ flexGrow: 1, ml: 2, fontSize: '20px', fontWeight: 600 }}>
               Booking Not Found
             </Typography>
           </Toolbar>
         </AppBar>
         <Container maxWidth="lg" sx={{ mt: 4 }}>
-          <Typography variant="h6">Booking with ID {id} not found.</Typography>
+          <Typography variant="h6" sx={{ fontSize: '20px', fontWeight: 600 }}>Booking with ID {id} not found.</Typography>
         </Container>
       </Box>
     );
@@ -87,10 +88,11 @@ function ModifyBookingPage() {
             startIcon={<ArrowBackIcon sx={{ fontSize: '18px' }} />}
             onClick={() => navigate(`/booking/${id}`)}
             size="medium"
+            sx={{ fontSize: '14px', fontWeight: 400 }}
           >
             Back
           </Button>
-          <Typography variant="h6" component="div" sx={{ flexGrow: 1, ml: 2, fontSize: '19px' }}>
+          <Typography variant="h6" component="div" sx={{ flexGrow: 1, ml: 2, fontSize: '20px', fontWeight: 600 }}>
             Modify Booking {booking.id}
           </Typography>
         </Toolbar>
@@ -98,14 +100,14 @@ function ModifyBookingPage() {
 
       <Container maxWidth="md" sx={{ mt: 3, mb: 3, paddingLeft: '16px', paddingRight: '16px' }}>
         <Stack spacing={2.5}>
-          <Typography variant="h4" component="h1" sx={{ fontSize: '26px', fontWeight: 500, marginBottom: '4px' }}>
+          <Typography variant="h4" component="h1" sx={{ fontSize: '20px', fontWeight: 600, marginBottom: '4px' }}>
             Edit Booking
           </Typography>
 
           <Card component="form" onSubmit={handleSubmit} elevation={1} sx={{ borderRadius: '6px' }}>
             <CardContent sx={{ padding: '24px' }}>
               <Stack spacing={4}>
-                <Typography variant="h6" sx={{ fontSize: '16px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px' }}>Guest Information</Typography>
+                <Typography variant="h6" sx={{ fontSize: '20px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px' }}>Guest Information</Typography>
                 <Grid container spacing={2.5}>
                   <Grid item xs={12} sm={6}>
                     <TextField
@@ -119,6 +121,11 @@ function ModifyBookingPage() {
                       sx={{
                         '& .MuiInputLabel-root': {
                           fontSize: '14px',
+                          fontWeight: 400,
+                        },
+                        '& .MuiInputBase-input': {
+                          fontSize: '14px',
+                          fontWeight: 400,
                         },
                       }}
                     />
@@ -135,7 +142,12 @@ function ModifyBookingPage() {
                       placeholder="Enter email address"
                       sx={{
                         '& .MuiInputLabel-root': {
-                          fontSize: '13px',
+                          fontSize: '14px',
+                          fontWeight: 400,
+                        },
+                        '& .MuiInputBase-input': {
+                          fontSize: '14px',
+                          fontWeight: 400,
                         },
                         '& .MuiInputBase-input::placeholder': {
                           color: '#bbb',
@@ -157,7 +169,8 @@ function ModifyBookingPage() {
                       required
                       sx={{
                         '& .MuiInputBase-input': {
-                          fontSize: '13px',
+                          fontSize: '14px',
+                          fontWeight: 400,
                           padding: '12px',
                         },
                       }}
@@ -165,7 +178,7 @@ function ModifyBookingPage() {
                   </Grid>
                 </Grid>
 
-                <Typography variant="h6" sx={{ fontSize: '16px', fontWeight: 600 }}>Stay Details</Typography>
+                <Typography variant="h6" sx={{ fontSize: '20px', fontWeight: 600 }}>Stay Details</Typography>
                 <Grid container spacing={2}>
                   <Grid item xs={12}>
                     <TextField
@@ -176,9 +189,8 @@ function ModifyBookingPage() {
                       onChange={handleChange('propertyName')}
                       required
                       sx={{
-                        '& .MuiInputBase-root': {
-                          fontSize: '14px',
-                        },
+                        '& .MuiInputLabel-root': { fontSize: '14px', fontWeight: 400 },
+                        '& .MuiInputBase-input': { fontSize: '14px', fontWeight: 400 },
                       }}
                     />
                   </Grid>
@@ -191,10 +203,12 @@ function ModifyBookingPage() {
                       size="small"
                       value={formData.checkIn}
                       onChange={handleChange('checkIn')}
-                      InputLabelProps={{
-                        shrink: true,
-                      }}
+                      InputLabelProps={{ shrink: true }}
                       required
+                      sx={{
+                        '& .MuiInputLabel-root': { fontSize: '14px', fontWeight: 400 },
+                        '& .MuiInputBase-input': { fontSize: '14px', fontWeight: 400 },
+                      }}
                     />
                   </Grid>
                   <Grid item xs={12} sm={6}>
@@ -205,10 +219,12 @@ function ModifyBookingPage() {
                       variant="outlined"
                       value={formData.checkOut}
                       onChange={handleChange('checkOut')}
-                      InputLabelProps={{
-                        shrink: true,
-                      }}
+                      InputLabelProps={{ shrink: true }}
                       required
+                      sx={{
+                        '& .MuiInputLabel-root': { fontSize: '14px', fontWeight: 400 },
+                        '& .MuiInputBase-input': { fontSize: '14px', fontWeight: 400 },
+                      }}
                     />
                   </Grid>
                   <Grid item xs={12} sm={6}>
@@ -222,27 +238,24 @@ function ModifyBookingPage() {
                       inputProps={{ min: 1 }}
                       required
                       sx={{
-                        '& .MuiInputBase-input': {
-                          fontSize: '15px',
-                        },
+                        '& .MuiInputLabel-root': { fontSize: '14px', fontWeight: 400 },
+                        '& .MuiInputBase-input': { fontSize: '14px', fontWeight: 400 },
                       }}
                     />
                   </Grid>
                   <Grid item xs={12} sm={6}>
                     <FormControl fullWidth>
-                      <InputLabel sx={{ fontSize: '14px' }}>Status</InputLabel>
+                      <InputLabel sx={{ fontSize: '14px', fontWeight: 400 }}>Status</InputLabel>
                       <Select
                         value={formData.status}
                         label="Status"
                         onChange={handleChange('status')}
                         size="small"
-                        sx={{
-                          fontSize: '14px',
-                        }}
+                        sx={{ fontSize: '14px', fontWeight: 400 }}
                       >
-                        <MenuItem value="Pending" sx={{ fontSize: '14px' }}>Pending</MenuItem>
-                        <MenuItem value="Confirmed" sx={{ fontSize: '14px' }}>Confirmed</MenuItem>
-                        <MenuItem value="Cancelled" sx={{ fontSize: '14px' }}>Cancelled</MenuItem>
+                        <MenuItem value="Pending" sx={{ fontSize: '14px', fontWeight: 400 }}>Pending</MenuItem>
+                        <MenuItem value="Confirmed" sx={{ fontSize: '14px', fontWeight: 400 }}>Confirmed</MenuItem>
+                        <MenuItem value="Cancelled" sx={{ fontSize: '14px', fontWeight: 400 }}>Cancelled</MenuItem>
                       </Select>
                     </FormControl>
                   </Grid>
@@ -256,8 +269,10 @@ function ModifyBookingPage() {
                       value={formData.specialRequests}
                       onChange={handleChange('specialRequests')}
                       sx={{
+                        '& .MuiInputLabel-root': { fontSize: '14px', fontWeight: 400 },
                         '& .MuiInputBase-input': {
                           fontSize: '14px',
+                          fontWeight: 400,
                           lineHeight: 1.5,
                         },
                       }}
@@ -272,6 +287,7 @@ function ModifyBookingPage() {
                     size="medium"
                     sx={{
                       fontSize: '14px',
+                      fontWeight: 400,
                       padding: '8px 20px',
                       textTransform: 'none',
                       borderColor: '#999',
@@ -286,9 +302,9 @@ function ModifyBookingPage() {
                     color="primary"
                     size="large"
                     sx={{
-                      fontSize: '15px',
-                      padding: '10px 28px',
+                      fontSize: '14px',
                       fontWeight: 600,
+                      padding: '10px 28px',
                       textTransform: 'uppercase',
                       letterSpacing: '0.5px',
                     }}

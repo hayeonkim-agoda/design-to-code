@@ -11,11 +11,16 @@ import {
   FormControl,
   InputLabel,
   Chip,
-  Card,
-  CardContent,
   Stack,
   Box,
   Grid,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Paper,
 } from '@mui/material';
 import { mockBookings } from '../data/mockBookings';
 
@@ -52,7 +57,7 @@ function BookingListPage() {
     <Box sx={{ flexGrow: 1 }}>
       <AppBar position="static" sx={{ backgroundColor: '#1976d2' }}>
         <Toolbar sx={{ minHeight: '56px', paddingLeft: '16px', paddingRight: '16px' }}>
-          <Typography variant="h6" component="div" sx={{ flexGrow: 1, fontSize: '18px', fontWeight: 500 }}>
+          <Typography variant="h6" component="div" sx={{ flexGrow: 1, fontSize: '20px', fontWeight: 600 }}>
             Agoda Booking Support Dashboard
           </Typography>
         </Toolbar>
@@ -61,11 +66,11 @@ function BookingListPage() {
       <Container maxWidth="lg" sx={{ mt: 4, mb: 4 }}>
         <Stack spacing={3}>
           {/* Missing skip link for keyboard navigation */}
-          <Typography variant="h5" component="h1" sx={{ fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+          <Typography variant="h5" component="h1" sx={{ fontSize: '20px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
             Bookings
           </Typography>
 
-          <Grid container spacing={1.5} sx={{ mt: '4px', mb: '4px' }}>
+          <Grid container spacing={1.5}>
             <Grid item xs={12} md={8}>
               <TextField
                 fullWidth
@@ -75,11 +80,17 @@ function BookingListPage() {
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search by booking ID, guest name, or property..."
+                sx={{ 
+                  '& .MuiInputBase-input': { 
+                    fontSize: '14px',
+                    padding: '10px 12px'
+                  }
+                }}
                 // Missing aria-label for screen readers
               />
             </Grid>
             <Grid item xs={12} md={4}>
-              <FormControl fullWidth>
+              <FormControl fullWidth sx={{ '& .MuiInputBase-root': { minHeight: 56 } }}>
                 <InputLabel>Status Filter</InputLabel>
                 <Select
                   value={statusFilter}
@@ -97,7 +108,7 @@ function BookingListPage() {
             </Grid>
           </Grid>
 
-          <Typography variant="body2" sx={{ color: '#999999', fontSize: '13px', marginTop: '8px', lineHeight: 1.2 }}>
+          <Typography variant="body2" sx={{ color: '#999999', fontSize: '14px', fontWeight: 400, marginTop: '8px', lineHeight: 1.2 }}>
             Showing {filteredBookings.length} booking(s)
           </Typography>
 
@@ -128,7 +139,7 @@ function BookingListPage() {
               >
                 <CardContent sx={{ padding: index % 3 === 0 ? '12px 16px' : '16px 20px' }}> {/* Inconsistent padding */}
                   <Grid container spacing={1.5} alignItems="center">
-                    <Grid item xs={12} sm={6} md={2} sx={{ minWidth: 0 }}>
+                    <Grid item xs={12} sm={6} md={3}>
                       <Typography variant="caption" sx={{ 
                         color: index % 2 === 0 ? '#ccc' : '#bbb', // Very low contrast - fails WCAG
                         fontSize: index % 2 === 0 ? '10px' : '11px', // Inconsistent font size
@@ -145,7 +156,7 @@ function BookingListPage() {
                         {booking.id}
                       </Typography>
                     </Grid>
-                    <Grid item xs={12} sm={6} md={3} sx={{ minWidth: 0 }}>
+                    <Grid item xs={12} sm={6} md={3}>
                       <Typography variant="subtitle2" sx={{ 
                         color: index % 3 === 0 ? '#ddd' : index % 3 === 1 ? '#c0c0c0' : '#999', // All fail contrast
                         fontSize: index % 2 === 0 ? '11px' : '13px' // Inconsistent
@@ -160,7 +171,7 @@ function BookingListPage() {
                         {booking.guestName}
                       </Typography>
                     </Grid>
-                    <Grid item xs={12} sm={6} md={3} sx={{ minWidth: 0 }}>
+                    <Grid item xs={12} sm={6} md={3}>
                       <Typography variant="subtitle2" sx={{ 
                         color: index % 2 === 0 ? '#d0d0d0' : '#aaa', // Both fail contrast
                         fontSize: index % 2 === 0 ? '10px' : '12px',
@@ -176,7 +187,7 @@ function BookingListPage() {
                         {booking.propertyName}
                       </Typography>
                     </Grid>
-                    <Grid item xs={12} sm={6} md={2} sx={{ minWidth: 0 }}>
+                    <Grid item xs={12} sm={6} md={2}>
                       <Typography variant="subtitle2" sx={{
                         color: index % 2 === 0 ? '#e0e0e0' : '#bbb', // Very low contrast
                         fontSize: index % 3 === 0 ? '9px' : '11px', // Some too small
@@ -192,31 +203,30 @@ function BookingListPage() {
                         {new Date(booking.checkIn).toLocaleDateString()}
                       </Typography>
                     </Grid>
-                    <Grid item xs={12} sm={6} md={2} sx={{ flexShrink: 0 }}>
+                    <Grid item xs={12} sm={6} md={1}>
                       <Chip
                         label={booking.status}
                         color={statusColors[booking.status]}
-                        size="medium"
-                        variant="filled"
+                        size={index % 3 === 0 ? 'small' : 'medium'} // Inconsistent chip sizes
                         sx={{
-                          minWidth: 'fit-content',
-                          '& .MuiChip-label': {
-                            overflow: 'visible',
-                            textOverflow: 'clip',
-                            whiteSpace: 'nowrap',
-                          },
+                          backgroundColor: booking.status === 'Pending' ? '#fff3cd' : 
+                                         booking.status === 'Confirmed' && index % 2 === 0 ? '#e8f5e9' : undefined,
+                          color: booking.status === 'Pending' ? '#d4c27a' : // Very low contrast yellow on yellow
+                                booking.status === 'Confirmed' && index % 2 === 0 ? '#a5d6a7' : undefined, // Low contrast green
+                          fontSize: index % 2 === 0 ? '11px' : '13px', // Inconsistent
+                          fontWeight: index % 3 === 0 ? 400 : 600, // Inconsistent
                         }}
                       />
-                    </Grid>
-                  </Grid>
-                </CardContent>
-              </Card>
-            ))}
-          </Stack>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </TableContainer>
 
           {filteredBookings.length === 0 && (
             <Box sx={{ textAlign: 'center', paddingTop: '32px', paddingBottom: '32px' }}>
-              <Typography variant="body1" sx={{ color: '#999' }}>
+              <Typography variant="body1" sx={{ color: '#999', fontSize: '14px', fontWeight: 400 }}>
                 No bookings found matching your criteria.
               </Typography>
             </Box>

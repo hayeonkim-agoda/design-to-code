@@ -13,10 +13,16 @@ const theme = createTheme({
     secondary: {
       main: '#dc004e',
     },
-    // Missing error, warning, success, info colors in theme but used in components
   },
-  // Missing typography customization - inconsistent font sizes across app
-  // Missing spacing customization - using mixed px and theme spacing
+  typography: {
+    h4: { fontSize: '20px', fontWeight: 600 },
+    h5: { fontSize: '20px', fontWeight: 600 },
+    h6: { fontSize: '20px', fontWeight: 600 },
+    body1: { fontSize: '14px', fontWeight: 400 },
+    body2: { fontSize: '14px', fontWeight: 400 },
+    subtitle2: { fontSize: '14px', fontWeight: 400 },
+    caption: { fontSize: '14px', fontWeight: 400 },
+  },
 });
 
 function App() {
